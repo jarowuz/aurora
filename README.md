@@ -23,7 +23,8 @@ Work in progress — v0.1
 | /age | Calculate age in 10 years |
 | /stats | Show command count |
 | /exit | Exit the application |
-
+| /time | Show current time and date |
+| /newyear | Shows the time remaining until the New Year |
 ## Planned Features
 
 - Local LLM integration via Ollama
