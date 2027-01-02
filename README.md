@@ -35,7 +35,47 @@ Work in progress — v0.1
 
 ## Getting Started
 
-Requires Python 3.11.
+### Requirements
+
+- Python 3.11
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jarowuz/aurora.git
+cd aurora
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run
 
 ```bash
 python main.py

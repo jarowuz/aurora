@@ -1,11 +1,14 @@
+import platform
 from datetime import datetime
 
+import psutil
+
 VERSION = "0.1"
+MEMORY = psutil.virtual_memory()
 
-
-def show_banner() -> None:
+def show_banner(text: str) -> None:
     print("=" * 30)
-    print(f"AURORA v{VERSION}".center(30))
+    print(text.center(30))
     print("=" * 30)
 
 
@@ -52,6 +55,7 @@ def show_help() -> None:
     print("/exit       Завершение работы")
     print("/time       Показать дату и время")
     print("/newyear    Показать время до Нового года")
+    print("/system     Показать характеристики системы")
 
 
 def show_profile(name: str, age: int, city: str) -> None:
@@ -66,7 +70,7 @@ def show_time() -> None:
     print(f"Сегодняшняя дата: {now:%d.%m.%Y}")
 
 
-def show_new_year_countdown()-> None:
+def show_new_year_countdown() -> None:
     now = datetime.now()
     new_year = datetime(now.year + 1, 1, 1)
     remaining = new_year - now
@@ -79,9 +83,30 @@ def show_new_year_countdown()-> None:
     print(f"Секунд: {remaining.seconds % 60}")
 
 
+def bytes_to_gib(value: int) -> float:
+    return value / 1024**3
+
+
+def show_system() -> None:
+    show_banner("SYSTEM INFORMATION")
+    print()
+    print(f"OS: {platform.system()} {platform.release()}")
+    print(f"Architecture: {platform.machine()}")
+    print(f"CPU: {platform.processor()}")
+    print(f"Physical cores: {psutil.cpu_count(logical=False)}")
+    print(f"Logical processors: {psutil.cpu_count()}")
+    print()
+    print(f"Total RAM: {bytes_to_gib(MEMORY.total):.2f} GiB")
+    print(f"Available RAM: {bytes_to_gib(MEMORY.available):.2f} GiB")
+    print()
+    print(f"Python version: {platform.python_version()}")
+    print()
+    print("=" * 30)
+
+
 command_count = 0
 
-show_banner()
+show_banner(f"Aurora v{VERSION}")
 
 print()
 print("System initialized successfully.")
@@ -117,10 +142,12 @@ while True:
     elif command == "/profile":
         show_profile(name, age, city)
     elif command == "/version":
-        show_banner()
+        show_banner(f"Aurora v{VERSION}")
     elif command == "/age":
         future_age = age + 10
         print(f"Через 10 лет тебе будет {future_age}")
+    elif command == "/system":
+        show_system()
     elif command == "/newyear":
         show_new_year_countdown()
     elif command == "/exit":
