@@ -25,6 +25,7 @@ Work in progress — v0.1
 | /exit | Exit the application |
 | /time | Show current time and date |
 | /newyear | Shows the time remaining until the New Year |
+| /system | Shows system information |
 ## Planned Features
 
 - Local LLM integration via Ollama
