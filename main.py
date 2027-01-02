@@ -1,10 +1,11 @@
 import platform
+import sys
 from datetime import datetime
 
 import psutil
 
 VERSION = "0.1"
-MEMORY = psutil.virtual_memory()
+
 
 def show_banner(text: str) -> None:
     print("=" * 30)
@@ -88,20 +89,36 @@ def bytes_to_gib(value: int) -> float:
 
 
 def show_system() -> None:
+    memory = psutil.virtual_memory()
+
+
     show_banner("SYSTEM INFORMATION")
     print()
-    print(f"OS: {platform.system()} {platform.release()}")
+    print(f"OS: {get_os_name()}")
     print(f"Architecture: {platform.machine()}")
     print(f"CPU: {platform.processor()}")
     print(f"Physical cores: {psutil.cpu_count(logical=False)}")
     print(f"Logical processors: {psutil.cpu_count()}")
     print()
-    print(f"Total RAM: {bytes_to_gib(MEMORY.total):.2f} GiB")
-    print(f"Available RAM: {bytes_to_gib(MEMORY.available):.2f} GiB")
+    print(f"Total RAM: {bytes_to_gib(memory.total):.2f} GiB")
+    print(f"Available RAM: {bytes_to_gib(memory.available):.2f} GiB")
     print()
     print(f"Python version: {platform.python_version()}")
     print()
     print("=" * 30)
+
+
+def get_os_name() -> str:
+    system = platform.system()
+    release = platform.release()
+
+    if system == "Windows" and release == "10":
+        version = sys.getwindowsversion()
+
+        if version.product_type == 1 and version.build >= 22000:
+            release = "11"
+
+    return f"{system} {release}"
 
 
 command_count = 0
